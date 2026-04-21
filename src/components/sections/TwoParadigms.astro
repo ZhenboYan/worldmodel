@@ -1,0 +1,349 @@
+---
+import SectionLabel from '../common/SectionLabel.astro';
+
+const bars = [
+  { label: 'V-JEPA 2 action fine-tune', value: 5, note: '~62 hours labeled robot data' },
+  { label: 'Robot interaction (DreamerV3 scale)', value: 18, note: 'Millions of environment steps' },
+  { label: 'All internet text', value: 52, note: '~10¹³ bytes' },
+  { label: 'Online video (YouTube scale)', value: 78, note: 'Orders of magnitude more' },
+  { label: "4-year-old's visual experience", value: 100, note: '~10¹⁵ bytes — LeCun\'s benchmark' },
+];
+---
+
+<section id="paradigms" class="section tp">
+  <div class="container">
+    <div class="tp__header reveal">
+      <SectionLabel text="Training Paradigms" />
+      <h2>How Does the Model Learn?</h2>
+      <p class="tp__intro">
+        The key strategic split in the field: does the model learn by acting in
+        the world, or by watching it? The answer has profound consequences for
+        scale, cost, and what kinds of intelligence are achievable.
+      </p>
+    </div>
+
+    <div class="tp__columns reveal">
+      <!-- Interaction-based -->
+      <div class="tp__col">
+        <div class="tp__col-header tp__col-header--dark">
+          <span class="tp__col-tag">Interaction-based</span>
+          <h3>DreamerV3</h3>
+        </div>
+        <div class="tp__col-body">
+          <ul class="tp__list">
+            <li>Agent acts in an environment; observes outcomes; learns rules from the data it generates</li>
+            <li>Requires a live environment — a game, a simulator, or a real robot</li>
+            <li>DreamerV3 is a <em>general framework</em>: drop it in any environment and it learns the rules with fixed hyperparameters</li>
+            <li>Solved Atari, Minecraft, continuous control — no task-specific engineering</li>
+            <li>Plans in <em>latent space</em>, not pixels — efficient and generalisable</li>
+          </ul>
+          <div class="tp__limitation">
+            <span class="tp__limitation-label">Scaling constraint</span>
+            <p>In the real physical world, interaction is expensive. Robot-hours of data collection are costly, slow, and brittle. You cannot get to 10¹⁵ bytes of experience this way.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tp__divider" aria-hidden="true"></div>
+
+      <!-- Observation-based -->
+      <div class="tp__col">
+        <div class="tp__col-header tp__col-header--accent">
+          <span class="tp__col-tag">Observation-based</span>
+          <h3>V-JEPA 2</h3>
+        </div>
+        <div class="tp__col-body">
+          <ul class="tp__list">
+            <li>Watches video passively — no agent, no reward, no environment needed for pretraining</li>
+            <li><strong>Stage 1:</strong> Pretrain on ~1M hours of internet video. Learn to predict masked future latent representations. No decoder, no pixel reconstruction.</li>
+            <li><strong>Stage 2:</strong> Fine-tune on just ~62 hours of action-labeled robot data to connect actions to predictions</li>
+            <li>The hard part — understanding visual dynamics — is learned cheaply from passive video</li>
+            <li>LeCun's JEPA principle: predict abstract representations, not raw pixels — don't waste capacity on irrelevant detail</li>
+          </ul>
+          <div class="tp__limitation">
+            <span class="tp__limitation-label">Open challenge</span>
+            <p>Video captures vision, not touch, force, or proprioception. The multimodal gap between passive observation and embodied experience remains an active research problem.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Economics -->
+    <div class="tp__economics reveal">
+      <div class="tp__economics-header">
+        <SectionLabel text="Data Economics" />
+        <h3>Why Video Wins at Scale</h3>
+        <p>LeCun's core argument: intelligence requires roughly 10¹⁵ bytes of sensory data to develop. Interaction will never get you there. Observation already can.</p>
+      </div>
+      <div class="tp__bars" id="tp-bars">
+        {bars.map((bar, i) => (
+          <div class="tp__bar-row">
+            <div class="tp__bar-label">
+              <span class="tp__bar-name">{bar.label}</span>
+              <span class="tp__bar-note">{bar.note}</span>
+            </div>
+            <div class="tp__bar-track">
+              <div
+                class="tp__bar-fill"
+                style={`--target-width: ${bar.value}%`}
+                data-width={bar.value}
+              ></div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tp {
+    background-color: var(--bg-warm);
+  }
+
+  .tp__header {
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+  }
+
+  .tp__intro {
+    color: var(--text-secondary);
+    max-width: 560px;
+  }
+
+  .tp__columns {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: var(--space-xl);
+    margin-bottom: var(--space-xl);
+  }
+
+  .tp__divider {
+    width: 1px;
+    background: var(--rule);
+    align-self: stretch;
+  }
+
+  .tp__col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .tp__col-header {
+    padding: var(--space-sm) var(--space-md);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    /* ensure text referencing --bg stays light in both themes */
+    --bg: #FAF7F2;
+  }
+
+  .tp__col-header--dark {
+    background: #3D2E1F;
+  }
+
+  .tp__col-header--accent {
+    background: var(--accent);
+  }
+
+  .tp__col-tag {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .tp__col-header h3 {
+    color: var(--bg);
+    font-size: 1.5rem;
+    font-weight: 300;
+  }
+
+  .tp__col-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .tp__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .tp__list li {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+
+  .tp__list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: var(--font-display);
+  }
+
+  .tp__list strong {
+    color: var(--heading);
+    font-weight: 500;
+  }
+
+  .tp__list em {
+    color: var(--accent-hover);
+    font-style: italic;
+  }
+
+  .tp__limitation {
+    padding: var(--space-sm) var(--space-md);
+    border-left: 2px solid var(--rule);
+    background: var(--bg);
+    border-radius: 0 2px 2px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .tp__limitation-label {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .tp__limitation p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* Data Economics */
+  .tp__economics {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .tp__economics-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    max-width: 520px;
+  }
+
+  .tp__economics-header h3 {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--heading);
+    margin-top: 0.25rem;
+  }
+
+  .tp__economics-header p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .tp__bars {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .tp__bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .tp__bar-label {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+  }
+
+  .tp__bar-name {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .tp__bar-note {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--text-tertiary);
+  }
+
+  .tp__bar-track {
+    height: 4px;
+    background: var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .tp__bar-fill {
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 1.4s var(--ease-out);
+  }
+
+  .tp__bar-fill.is-animated {
+    width: var(--target-width);
+  }
+
+  @media (max-width: 767px) {
+    .tp__columns {
+      grid-template-columns: 1fr;
+    }
+    .tp__divider {
+      width: 100%;
+      height: 1px;
+      align-self: auto;
+    }
+  }
+</style>
+
+<script>
+  function initBars() {
+    const barsContainer = document.getElementById('tp-bars');
+    if (!barsContainer) return;
+
+    const fills = barsContainer.querySelectorAll('.tp__bar-fill');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          fills.forEach((fill) => fill.classList.add('is-animated'));
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    observer.observe(barsContainer);
+  }
+
+  initBars();
+  document.addEventListener('astro:after-swap', initBars);
+</script>

@@ -1,0 +1,204 @@
+---
+---
+
+<div class="comparison">
+  <!-- LLM -->
+  <div class="comparison__model">
+    <div class="comparison__flow comparison__flow--horizontal">
+      <div class="comparison__box">Tokens</div>
+      <div class="comparison__arrow-wrap">
+        <div class="comparison__line-h"></div>
+        <div class="comparison__arrowhead"></div>
+      </div>
+      <div class="comparison__box comparison__box--model">LLM</div>
+      <div class="comparison__arrow-wrap">
+        <div class="comparison__line-h"></div>
+        <div class="comparison__arrowhead"></div>
+      </div>
+      <div class="comparison__box">Next Token</div>
+    </div>
+    <p class="comparison__note">No action input. Predicts statistical patterns in text.</p>
+  </div>
+
+  <!-- Video Model -->
+  <div class="comparison__model">
+    <div class="comparison__flow comparison__flow--horizontal">
+      <div class="comparison__box">Frames</div>
+      <div class="comparison__arrow-wrap">
+        <div class="comparison__line-h"></div>
+        <div class="comparison__arrowhead"></div>
+      </div>
+      <div class="comparison__box comparison__box--model">Video Model</div>
+      <div class="comparison__arrow-wrap">
+        <div class="comparison__line-h"></div>
+        <div class="comparison__arrowhead"></div>
+      </div>
+      <div class="comparison__box">Next Frame</div>
+    </div>
+    <p class="comparison__note">No action input. Predicts visual continuity, not causation.</p>
+  </div>
+
+  <!-- World Model -->
+  <div class="comparison__model comparison__model--featured">
+    <div class="comparison__flow comparison__flow--world">
+      <div class="comparison__row">
+        <div class="comparison__box">State</div>
+        <div class="comparison__arrow-wrap">
+          <div class="comparison__line-h"></div>
+          <div class="comparison__arrowhead"></div>
+        </div>
+        <div class="comparison__box comparison__box--model comparison__box--accent">World Model</div>
+        <div class="comparison__arrow-wrap">
+          <div class="comparison__line-h"></div>
+          <div class="comparison__arrowhead"></div>
+        </div>
+        <div class="comparison__box">Next State</div>
+      </div>
+      <div class="comparison__action-row">
+        <div class="comparison__action-spacer"></div>
+        <div class="comparison__action-connector">
+          <div class="comparison__action-label">action <em>a</em></div>
+          <div class="comparison__line-v"></div>
+        </div>
+      </div>
+    </div>
+    <p class="comparison__note comparison__note--accent">Action input is the key. Enables planning: imagine consequences before acting.</p>
+  </div>
+</div>
+
+<style>
+  .comparison {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+    margin-top: var(--space-lg);
+  }
+
+  .comparison__model {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+
+  .comparison__model--featured {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  .comparison__flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .comparison__flow--world {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .comparison__row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .comparison__action-row {
+    display: flex;
+    justify-content: center;
+  }
+
+  .comparison__action-spacer {
+    /* align under the World Model box */
+    width: calc(100% / 3);
+  }
+
+  .comparison__action-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .comparison__action-label {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--accent);
+    white-space: nowrap;
+    order: 2;
+  }
+
+  .comparison__line-v {
+    width: 1px;
+    height: 1.25rem;
+    background: var(--accent);
+    order: 1;
+  }
+
+  .comparison__box {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--diagram-border);
+    border-radius: 2px;
+    background: var(--diagram-bg);
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .comparison__box--model {
+    background: var(--bg);
+    color: var(--heading);
+  }
+
+  .comparison__box--accent {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .comparison__arrow-wrap {
+    display: flex;
+    align-items: center;
+  }
+
+  .comparison__line-h {
+    width: 1.25rem;
+    height: 1px;
+    background: var(--stone);
+  }
+
+  .comparison__arrowhead {
+    width: 0;
+    height: 0;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    border-left: 5px solid var(--stone);
+  }
+
+  .comparison__note {
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+    line-height: 1.5;
+  }
+
+  .comparison__note--accent {
+    color: var(--accent-hover);
+    font-weight: 500;
+  }
+
+  @media (max-width: 767px) {
+    .comparison {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

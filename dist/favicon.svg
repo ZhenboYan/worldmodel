@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- S(t) box -->
+  <rect x="1" y="18" width="12" height="12" rx="1" stroke="#BF7B5E" stroke-width="1.5" fill="#F5F0E8"/>
+  <text x="7" y="26" font-family="serif" font-size="5" text-anchor="middle" fill="#3D2E1F">S</text>
+  <!-- arrow line -->
+  <line x1="13" y1="24" x2="20" y2="24" stroke="#A09484" stroke-width="1.5"/>
+  <!-- arrowhead -->
+  <polyline points="18,21 21,24 18,27" stroke="#A09484" stroke-width="1.5" fill="none"/>
+  <!-- Model box -->
+  <rect x="21" y="17" width="14" height="14" rx="1" stroke="#BF7B5E" stroke-width="1.5" fill="rgba(191,123,94,0.12)"/>
+  <text x="28" y="25.5" font-family="serif" font-size="4.5" text-anchor="middle" fill="#BF7B5E">f(s,a)</text>
+  <!-- arrow line -->
+  <line x1="35" y1="24" x2="42" y2="24" stroke="#A09484" stroke-width="1.5"/>
+  <!-- arrowhead -->
+  <polyline points="40,21 43,24 40,27" stroke="#A09484" stroke-width="1.5" fill="none"/>
+  <!-- S(t+1) box -->
+  <rect x="43" y="18" width="4" height="12" rx="1" stroke="#BF7B5E" stroke-width="1.5" fill="#F5F0E8"/>
+</svg>

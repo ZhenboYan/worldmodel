@@ -1,0 +1,164 @@
+---
+import SectionLabel from '../common/SectionLabel.astro';
+
+const stats = [
+  { value: '10¹⁵', label: "4-year-old's sensory data (bytes)" },
+  { value: '10¹³', label: 'All internet text (bytes)' },
+  { value: '~1M hrs', label: 'Pretraining video (V-JEPA 2)' },
+];
+---
+
+<section id="lecun" class="section lecun">
+  <div class="container">
+    <div class="lecun__inner">
+      <div class="lecun__label reveal">
+        <SectionLabel text="LeCun's Bet" light={true} />
+      </div>
+
+      <blockquote class="lecun__quote reveal">
+        "Text is a low-bandwidth, human-filtered projection of reality.
+        You cannot learn physics from the statistics of sentences."
+      </blockquote>
+
+      <div class="lecun__stats reveal reveal-group">
+        {stats.map((s) => (
+          <div class="lecun__stat">
+            <span class="lecun__stat-value">{s.value}</span>
+            <span class="lecun__stat-label">{s.label}</span>
+          </div>
+        ))}
+      </div>
+
+      <div class="lecun__body reveal">
+        <p>
+          LeCun's core argument is a data economics argument. A four-year-old has
+          processed roughly 10¹⁵ bytes of rich sensory information — visual, tactile,
+          auditory — by the time they can reliably stack blocks. All the text on the
+          internet amounts to about 10¹³ bytes. LLMs trained on that text can describe
+          a glass falling because they've read that sentence a million times. They do
+          not model gravity.
+        </p>
+        <p>
+          The JEPA principle — Joint Embedding Predictive Architecture — is his
+          proposed solution: learn by predicting abstract representations of the world,
+          not by predicting raw pixels or tokens. Don't reconstruct what happened.
+          Learn what it means. This is how the mammalian visual cortex is believed to work.
+        </p>
+        <p>
+          The endgame is a general-purpose world model pretrained on internet video,
+          adaptable to any physical task with minimal interaction data — a foundation
+          model for physical intelligence. Whether JEPA gets there first is still open.
+          But the question it asks is the right one.
+        </p>
+      </div>
+
+      <div class="lecun__disclaimer reveal">
+        <p>
+          All four camps — simulation, generative scaling, robot fleet, and observation —
+          are active bets. None has definitively solved general physical intelligence.
+          This is an open problem as of 2025.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lecun {
+    background-color: #3D2E1F; /* always dark, regardless of theme */
+    color: #FAF7F2;
+    /* local overrides so child elements using --bg, --accent, --stone stay correct */
+    --bg: #FAF7F2;
+    --heading: #FAF7F2;
+    --accent: #D4906F;
+    --stone: #A09484;
+    --rule: rgba(255, 255, 255, 0.12);
+  }
+
+  .lecun__inner {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  /* Override reveal animation colors for dark section */
+  .lecun .reveal {
+    --reveal-color: var(--bg);
+  }
+
+  .lecun__quote {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--bg);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    border-left: 2px solid var(--accent);
+    padding-left: var(--space-md);
+  }
+
+  .lecun__stats {
+    display: flex;
+    gap: var(--space-xl);
+    flex-wrap: wrap;
+  }
+
+  .lecun__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .lecun__stat-value {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .lecun__stat-label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: var(--stone);
+    max-width: 12rem;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
+  }
+
+  .lecun__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .lecun__body p {
+    font-size: 0.925rem;
+    color: rgba(250, 247, 242, 0.75);
+    line-height: 1.8;
+  }
+
+  .lecun__disclaimer {
+    padding: var(--space-md);
+    border: 1px solid rgba(250, 247, 242, 0.12);
+    border-radius: 2px;
+  }
+
+  .lecun__disclaimer p {
+    font-size: 0.8rem;
+    color: var(--stone);
+    line-height: 1.65;
+    font-style: italic;
+    font-family: var(--font-display);
+  }
+
+  @media (max-width: 767px) {
+    .lecun__stats {
+      gap: var(--space-lg);
+    }
+  }
+</style>

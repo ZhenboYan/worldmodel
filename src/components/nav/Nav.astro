@@ -1,0 +1,230 @@
+---
+import MobileMenu from './MobileMenu.astro';
+
+const navLinks = [
+  { label: 'Definition', href: '#definition' },
+  { label: 'Taxonomy', href: '#taxonomy' },
+  { label: 'Paradigms', href: '#paradigms' },
+  { label: 'Architecture', href: '#architectures' },
+  { label: 'The Bets', href: '#bets' },
+  { label: "LeCun's Thesis", href: '#lecun' },
+];
+---
+
+<header class="nav">
+  <div class="nav__inner container">
+    <a href="#" class="nav__logo">World Models</a>
+
+    <nav class="nav__links" aria-label="Section navigation">
+      {navLinks.map((link) => (
+        <a href={link.href} class="nav__link">{link.label}</a>
+      ))}
+    </nav>
+
+    <div class="nav__controls">
+      <button id="theme-toggle" class="nav__theme-toggle" aria-label="Switch to dark mode">
+        <!-- Moon icon (shown in light mode) -->
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <!-- Sun icon (shown in dark mode) -->
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="4"/>
+          <line x1="12" y1="2" x2="12" y2="5"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+          <line x1="2" y1="12" x2="5" y2="12"/>
+          <line x1="19" y1="12" x2="22" y2="12"/>
+          <line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/>
+          <line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/>
+          <line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/>
+          <line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+
+      <button class="nav__hamburger" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<MobileMenu links={navLinks} />
+
+<style>
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--rule);
+    transition: background-color var(--ease);
+  }
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+  .nav__logo {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--heading);
+    transition: color var(--ease);
+    flex-shrink: 0;
+  }
+  .nav__logo:hover {
+    color: var(--accent);
+  }
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .nav__link {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    position: relative;
+    transition: color var(--ease);
+  }
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 1px;
+    background-color: var(--accent);
+    transition: width var(--ease);
+  }
+  .nav__link:hover,
+  .nav__link--active {
+    color: var(--text-primary);
+  }
+  .nav__link--active::after,
+  .nav__link:hover::after {
+    width: 100%;
+  }
+  .nav__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+  .nav__theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--text-secondary);
+    border-radius: 2px;
+    transition: color var(--ease), background-color var(--ease);
+  }
+  .nav__theme-toggle:hover {
+    color: var(--accent);
+    background: var(--accent-light);
+  }
+  .nav__theme-toggle .icon-sun { display: none; }
+  .nav__theme-toggle .icon-moon { display: block; }
+
+  :global([data-theme="dark"]) .nav__theme-toggle .icon-sun { display: block; }
+  :global([data-theme="dark"]) .nav__theme-toggle .icon-moon { display: none; }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .nav__theme-toggle .icon-sun { display: block; }
+    :global(:root:not([data-theme="light"])) .nav__theme-toggle .icon-moon { display: none; }
+  }
+
+  .nav__hamburger {
+    display: none;
+    color: var(--text-primary);
+    padding: 0.5rem;
+  }
+
+  @media (max-width: 900px) {
+    .nav__links {
+      display: none;
+    }
+    .nav__hamburger {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  // ── Theme toggle ──
+  function getEffectiveTheme(): string {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme: string) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const toggle = document.getElementById('theme-toggle');
+    if (toggle) {
+      toggle.setAttribute(
+        'aria-label',
+        theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+      );
+    }
+  }
+
+  function initTheme() {
+    applyTheme(getEffectiveTheme());
+    const toggle = document.getElementById('theme-toggle');
+    toggle?.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', next);
+      applyTheme(next);
+    });
+  }
+
+  // ── Section nav ──
+  function initNav() {
+    const hamburger = document.querySelector('.nav__hamburger');
+    const dialog = document.getElementById('mobile-menu') as HTMLDialogElement;
+    hamburger?.addEventListener('click', () => dialog?.showModal());
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav__link[href^="#"]');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navLinks.forEach((l) => l.classList.remove('nav__link--active'));
+            const active = document.querySelector(
+              `.nav__link[href="#${entry.target.id}"]`
+            );
+            active?.classList.add('nav__link--active');
+          }
+        });
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+
+    sections.forEach((s) => observer.observe(s));
+  }
+
+  initTheme();
+  initNav();
+  document.addEventListener('astro:after-swap', () => {
+    initTheme();
+    initNav();
+  });
+</script>

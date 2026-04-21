@@ -1,0 +1,42 @@
+---
+---
+
+<footer class="footer">
+  <div class="footer__inner container">
+    <div class="footer__bottom">
+      <p class="footer__copy">
+        A deep dive into how machines learn to imagine.
+      </p>
+      <p class="footer__credit">&copy; 2026</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: var(--bg-warm);
+    padding: var(--space-xl) 0;
+    border-top: 1px solid var(--rule);
+  }
+  .footer__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer__copy,
+  .footer__credit {
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+    line-height: 1.6;
+    font-style: italic;
+    font-family: var(--font-display);
+  }
+
+  @media (max-width: 767px) {
+    .footer__bottom {
+      flex-direction: column;
+      gap: var(--space-xs);
+      text-align: center;
+    }
+  }
+</style>

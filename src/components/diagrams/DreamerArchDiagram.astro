@@ -1,0 +1,245 @@
+---
+---
+
+<div class="arch" aria-label="DreamerV3 architecture diagram">
+  <div class="arch__main-flow">
+    <div class="arch__box arch__box--input">
+      <span class="arch__box-label">Observation</span>
+    </div>
+    <div class="arch__connector">
+      <div class="arch__line"></div>
+      <div class="arch__arrowhead"></div>
+    </div>
+    <div class="arch__box">
+      <span class="arch__box-label">CNN Encoder</span>
+    </div>
+    <div class="arch__connector">
+      <div class="arch__line"></div>
+      <div class="arch__arrowhead"></div>
+    </div>
+
+    <div class="arch__latent-group">
+      <div class="arch__latent-bracket" aria-hidden="true">
+        <span class="arch__bracket-label">latent space planning</span>
+      </div>
+      <div class="arch__latent-flow">
+        <div class="arch__box arch__box--latent">
+          <span class="arch__box-label">Latent State</span>
+          <span class="arch__box-sub">h(t)</span>
+        </div>
+        <div class="arch__connector">
+          <div class="arch__action-above">action <em>a</em></div>
+          <div class="arch__line"></div>
+          <div class="arch__arrowhead"></div>
+        </div>
+        <div class="arch__box arch__box--latent">
+          <span class="arch__box-label">RSSM</span>
+          <span class="arch__box-sub">dynamics</span>
+        </div>
+        <div class="arch__connector">
+          <div class="arch__line"></div>
+          <div class="arch__arrowhead"></div>
+        </div>
+        <div class="arch__box arch__box--latent">
+          <span class="arch__box-label">Next Latent</span>
+          <span class="arch__box-sub">h(t+1)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arch__fan-section">
+    <div class="arch__fan-line"></div>
+    <div class="arch__fan-arrow" aria-hidden="true"></div>
+    <div class="arch__heads">
+      <div class="arch__box arch__box--head">
+        <span class="arch__box-label">Decoder</span>
+        <span class="arch__box-sub">reconstruct</span>
+      </div>
+      <div class="arch__box arch__box--head">
+        <span class="arch__box-label">Reward Head</span>
+        <span class="arch__box-sub">r̂(t)</span>
+      </div>
+      <div class="arch__box arch__box--head">
+        <span class="arch__box-label">Value Head</span>
+        <span class="arch__box-sub">V(s)</span>
+      </div>
+      <div class="arch__box arch__box--head">
+        <span class="arch__box-label">Policy Head</span>
+        <span class="arch__box-sub">π(a|s)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .arch {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-md) 0;
+    overflow-x: auto;
+  }
+
+  .arch__main-flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: nowrap;
+  }
+
+  .arch__box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--diagram-border);
+    border-radius: 2px;
+    background: var(--diagram-bg);
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .arch__box--input {
+    background: var(--bg-warm);
+  }
+
+  .arch__box--latent {
+    background: var(--accent-light);
+    border-color: var(--accent);
+  }
+
+  .arch__box--head {
+    background: var(--bg-warm);
+    border-color: var(--diagram-border);
+  }
+
+  .arch__box-label {
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .arch__box--latent .arch__box-label {
+    color: var(--accent-hover);
+  }
+
+  .arch__box-sub {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--text-tertiary);
+  }
+
+  .arch__connector {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 0.2rem;
+    flex-shrink: 0;
+  }
+
+  .arch__action-above {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-style: italic;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .arch__line {
+    display: flex;
+    align-items: center;
+    width: 2rem;
+  }
+
+  .arch__line::before {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 100%;
+    background: var(--stone);
+  }
+
+  .arch__arrowhead {
+    width: 0;
+    height: 0;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    border-left: 5px solid var(--stone);
+    flex-shrink: 0;
+  }
+
+  .arch__latent-group {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .arch__latent-bracket {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 0.3rem;
+  }
+
+  .arch__bracket-label {
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 0.2rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  .arch__latent-flow {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Fan-out section */
+  .arch__fan-section {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding-left: 0.5rem;
+  }
+
+  .arch__fan-line {
+    width: 1px;
+    height: 5.5rem;
+    background: var(--stone);
+    margin-top: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .arch__fan-arrow {
+    width: 0;
+    height: 0;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    border-left: 5px solid var(--stone);
+    margin-top: calc(5.5rem / 2 - 3px + 0.5rem);
+    flex-shrink: 0;
+  }
+
+  .arch__heads {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xs);
+  }
+
+  @media (max-width: 767px) {
+    .arch__heads {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

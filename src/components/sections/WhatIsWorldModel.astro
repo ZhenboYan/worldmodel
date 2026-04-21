@@ -1,0 +1,86 @@
+---
+import SectionLabel from '../common/SectionLabel.astro';
+import ModelComparison from '../diagrams/ModelComparison.astro';
+---
+
+<section id="definition" class="section wim">
+  <div class="container">
+    <div class="wim__header reveal">
+      <SectionLabel text="The Core Idea" />
+      <h2>Not All Predictors Are Equal</h2>
+      <p class="wim__intro">
+        An LLM predicts the next word. A video model predicts the next frame.
+        Neither of these is a world model — because neither can answer "what happens
+        if I do <em>this</em>?" The action input is the defining ingredient.
+      </p>
+    </div>
+
+    <div class="reveal">
+      <ModelComparison />
+    </div>
+
+    <div class="wim__insight reveal">
+      <div class="wim__insight-inner">
+        <span class="wim__insight-marker">↳</span>
+        <p>
+          <strong>The magic word is action conditioning.</strong> A world model exists
+          so an agent can internally simulate "if I do X, then Y happens" — and
+          compare many possible X's without touching the real world. That's what turns
+          a predictor into a planner.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wim {
+    background-color: var(--bg-warm);
+  }
+
+  .wim__header {
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+  }
+
+  .wim__intro {
+    color: var(--text-secondary);
+    max-width: 560px;
+    font-size: 0.95rem;
+  }
+
+  .wim__insight {
+    margin-top: var(--space-lg);
+  }
+
+  .wim__insight-inner {
+    display: flex;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border-left: 2px solid var(--accent);
+    background: var(--accent-light);
+    border-radius: 0 2px 2px 0;
+    max-width: 640px;
+  }
+
+  .wim__insight-marker {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .wim__insight-inner p {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .wim__insight-inner strong {
+    color: var(--text-primary);
+  }
+</style>

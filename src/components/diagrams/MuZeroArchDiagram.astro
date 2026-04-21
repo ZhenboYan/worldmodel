@@ -1,0 +1,233 @@
+---
+---
+
+<div class="mz" aria-label="MuZero architecture diagram">
+  <!-- Main pipeline -->
+  <div class="mz__pipeline">
+    <div class="mz__box mz__box--input">
+      <span class="mz__label">Observation</span>
+    </div>
+    <div class="mz__connector">
+      <div class="mz__fn-label">h( )</div>
+      <div class="mz__line"><div class="mz__arrow"></div></div>
+    </div>
+    <div class="mz__box mz__box--latent">
+      <span class="mz__label">Latent s₀</span>
+    </div>
+    <div class="mz__connector">
+      <div class="mz__fn-label">g( ) + action</div>
+      <div class="mz__line"><div class="mz__arrow"></div></div>
+    </div>
+    <div class="mz__box mz__box--latent">
+      <span class="mz__label">Latent s₁</span>
+    </div>
+    <div class="mz__connector">
+      <div class="mz__fn-label">f( )</div>
+      <div class="mz__line"><div class="mz__arrow"></div></div>
+    </div>
+    <div class="mz__outputs">
+      <div class="mz__box mz__box--output">
+        <span class="mz__label">Policy π</span>
+      </div>
+      <div class="mz__box mz__box--output">
+        <span class="mz__label">Value V</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MCTS tree decoration -->
+  <div class="mz__mcts" aria-label="Monte Carlo Tree Search planning">
+    <p class="mz__mcts-label">Plans with MCTS — no rules provided</p>
+    <div class="mz__tree">
+      <div class="mz__tree-row mz__tree-row--root">
+        <div class="mz__node"></div>
+      </div>
+      <div class="mz__tree-branches">
+        <div class="mz__branch-line mz__branch-line--left"></div>
+        <div class="mz__branch-line mz__branch-line--right"></div>
+      </div>
+      <div class="mz__tree-row mz__tree-row--mid">
+        <div class="mz__node"></div>
+        <div class="mz__node mz__node--selected"></div>
+      </div>
+      <div class="mz__tree-branches mz__tree-branches--right">
+        <div class="mz__branch-line mz__branch-line--sel-left"></div>
+        <div class="mz__branch-line mz__branch-line--sel-right"></div>
+      </div>
+      <div class="mz__tree-row mz__tree-row--leaf">
+        <div class="mz__node"></div>
+        <div class="mz__node"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .mz {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    overflow-x: auto;
+    padding: var(--space-md) 0;
+  }
+
+  .mz__pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .mz__box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--diagram-border);
+    border-radius: 2px;
+    background: var(--diagram-bg);
+    flex-shrink: 0;
+    text-align: center;
+  }
+
+  .mz__box--input { background: var(--bg-warm); }
+  .mz__box--latent { background: var(--accent-light); border-color: var(--accent); }
+  .mz__box--output { background: var(--bg-warm); }
+
+  .mz__label {
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .mz__box--latent .mz__label { color: var(--accent-hover); }
+
+  .mz__connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    flex-shrink: 0;
+  }
+
+  .mz__fn-label {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-style: italic;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+  }
+
+  .mz__line {
+    display: flex;
+    align-items: center;
+    width: 2.5rem;
+  }
+
+  .mz__line::before {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 100%;
+    background: var(--stone);
+  }
+
+  .mz__arrow {
+    width: 0;
+    height: 0;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    border-left: 5px solid var(--stone);
+    flex-shrink: 0;
+  }
+
+  .mz__outputs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  /* MCTS tree */
+  .mz__mcts {
+    padding: var(--space-sm) var(--space-md);
+    background: var(--bg-warm);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .mz__mcts-label {
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+    font-style: italic;
+    font-family: var(--font-display);
+    flex: 1;
+  }
+
+  .mz__tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    flex-shrink: 0;
+  }
+
+  .mz__tree-row {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+  }
+
+  .mz__node {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    border: 1px solid var(--diagram-border);
+    background: var(--diagram-bg);
+  }
+
+  .mz__node--selected {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  .mz__tree-branches {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    height: 1rem;
+    width: 5rem;
+  }
+
+  .mz__branch-line--left,
+  .mz__branch-line--right,
+  .mz__branch-line--sel-left,
+  .mz__branch-line--sel-right {
+    position: absolute;
+    bottom: 0;
+    width: 1px;
+    background: var(--stone);
+  }
+
+  .mz__branch-line--left  { height: 100%; left: 25%; transform-origin: bottom; transform: rotate(-20deg); }
+  .mz__branch-line--right { height: 100%; right: 25%; transform-origin: bottom; transform: rotate(20deg); }
+
+  .mz__tree-branches--right {
+    width: 3rem;
+    align-self: flex-end;
+  }
+
+  .mz__branch-line--sel-left  { height: 100%; left: 20%; transform-origin: bottom; transform: rotate(-15deg); }
+  .mz__branch-line--sel-right { height: 100%; right: 20%; transform-origin: bottom; transform: rotate(15deg); }
+
+  .mz__tree-row--leaf { gap: 0.75rem; }
+
+  @media (max-width: 767px) {
+    .mz__mcts { flex-direction: column; text-align: center; }
+  }
+</style>

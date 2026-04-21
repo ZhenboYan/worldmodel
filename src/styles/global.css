@@ -1,0 +1,97 @@
+/* ── Font Imports (self-hosted via @fontsource) ── */
+@import '@fontsource/cormorant-garamond/300.css';
+@import '@fontsource/cormorant-garamond/300-italic.css';
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/400-italic.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/dm-sans/300.css';
+@import '@fontsource/dm-sans/300-italic.css';
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/400-italic.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/600.css';
+
+/* ── Design Tokens ── */
+@import './variables.css';
+
+/* ── Reset ── */
+@import './reset.css';
+
+/* ── Base Styles ── */
+body {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  background-color: var(--bg);
+  line-height: 1.75;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--heading);
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+p + p {
+  margin-top: var(--space-sm);
+}
+
+/* ── Utility: Content Container ── */
+.container {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+}
+
+/* ── Utility: Section Padding ── */
+.section {
+  padding-block: var(--space-3xl);
+}
+
+/* ── Utility: Max Body Text Width ── */
+.prose {
+  max-width: 520px;
+}
+
+/* ── Hairline Divider ── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--rule);
+}
+
+/* ── Scroll-Triggered Reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-group > *:nth-child(1) { transition-delay: 0.05s; }
+.reveal-group > *:nth-child(2) { transition-delay: 0.15s; }
+.reveal-group > *:nth-child(3) { transition-delay: 0.25s; }
+.reveal-group > *:nth-child(4) { transition-delay: 0.35s; }
+
+/* ── Fix anchor scroll offset behind fixed nav ── */
+section[id] {
+  scroll-margin-top: 80px;
+}

@@ -1,0 +1,161 @@
+---
+---
+
+<div class="flow" aria-label="World model diagram: state plus action produces next state">
+  <div class="flow__node flow__node--state">
+    <span class="flow__node-label">State</span>
+    <span class="flow__node-sub">S(t)</span>
+  </div>
+
+  <div class="flow__connector">
+    <div class="flow__action-label">action <em>a</em></div>
+    <div class="flow__line">
+      <div class="flow__arrow"></div>
+    </div>
+  </div>
+
+  <div class="flow__node flow__node--model">
+    <span class="flow__node-label">World Model</span>
+    <span class="flow__node-sub">f(s, a)</span>
+  </div>
+
+  <div class="flow__connector flow__connector--plain">
+    <div class="flow__line">
+      <div class="flow__arrow"></div>
+    </div>
+  </div>
+
+  <div class="flow__node flow__node--next">
+    <span class="flow__node-label">Next State</span>
+    <span class="flow__node-sub">S(t+1)</span>
+  </div>
+</div>
+
+<style>
+  .flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: nowrap;
+    padding: var(--space-lg) 0;
+  }
+
+  .flow__node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--diagram-border);
+    border-radius: 2px;
+    background: var(--diagram-bg);
+    min-width: 7rem;
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.92);
+    animation: nodeIn 0.5s var(--ease-out) forwards;
+  }
+
+  .flow__node--state  { animation-delay: 0.3s; }
+  .flow__node--model  { animation-delay: 0.9s; background: var(--accent-light); border-color: var(--accent); }
+  .flow__node--next   { animation-delay: 1.5s; }
+
+  .flow__node-label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .flow__node--model .flow__node-label {
+    color: var(--accent);
+  }
+
+  .flow__node-sub {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--heading);
+  }
+
+  .flow__connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    position: relative;
+  }
+
+  .flow__action-label {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--accent);
+    white-space: nowrap;
+    opacity: 0;
+    animation: fadeInLabel 0.4s ease forwards;
+    animation-delay: 0.7s;
+  }
+
+  .flow__line {
+    display: flex;
+    align-items: center;
+    width: 4rem;
+    position: relative;
+    opacity: 0;
+    animation: lineIn 0.4s ease forwards;
+  }
+
+  .flow__connector--plain .flow__line { animation-delay: 1.3s; }
+  .flow__connector:not(.flow__connector--plain) .flow__line { animation-delay: 0.65s; }
+
+  .flow__line::before {
+    content: '';
+    display: block;
+    height: 1px;
+    background: var(--stone);
+    flex: 1;
+  }
+
+  .flow__arrow {
+    width: 0;
+    height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 6px solid var(--stone);
+    flex-shrink: 0;
+  }
+
+  @keyframes nodeIn {
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes fadeInLabel {
+    to { opacity: 1; }
+  }
+
+  @keyframes lineIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (max-width: 600px) {
+    .flow {
+      flex-direction: column;
+    }
+    .flow__connector {
+      flex-direction: row;
+      transform: rotate(0deg);
+    }
+    .flow__action-label {
+      display: none;
+    }
+    .flow__line {
+      transform: rotate(90deg);
+      width: 2.5rem;
+    }
+  }
+</style>

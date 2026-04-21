@@ -1,0 +1,227 @@
+---
+import SectionLabel from '../common/SectionLabel.astro';
+import DreamerArchDiagram from '../diagrams/DreamerArchDiagram.astro';
+import MuZeroArchDiagram from '../diagrams/MuZeroArchDiagram.astro';
+import VJEPAArchDiagram from '../diagrams/VJEPAArchDiagram.astro';
+
+const tabs = [
+  {
+    id: 'dreamer',
+    label: 'DreamerV3',
+    desc: 'DreamerV3 (Hafner et al., 2023) is a model-based RL agent that learns a compact latent world model from interaction, then plans entirely within that latent space using imagined rollouts. It solved Atari, Minecraft, and continuous control with fixed hyperparameters — no task-specific tuning.',
+    insight: 'Key insight: predictions happen in latent space, not pixel space. The CNN encoder compresses observations; the RSSM unrolls future states; the policy never touches the real environment during planning. This makes planning fast and efficient.',
+  },
+  {
+    id: 'muzero',
+    label: 'MuZero',
+    desc: 'MuZero (Schrittwieser et al., 2019) was the landmark proof that world model rules need not be given — they can be learned purely from self-play. It matched AlphaZero\'s performance on Go, Chess, and Shogi, then also conquered Atari, all without being told the rules of any game.',
+    insight: 'Key insight: the dynamics function g() must only support accurate planning — it doesn\'t need to reconstruct observations. MuZero has no decoder. Its latent space is purely instrumental: useful for planning, not for reconstruction. This is the same principle JEPA later formalised.',
+  },
+  {
+    id: 'vjepa',
+    label: 'V-JEPA 2',
+    desc: 'V-JEPA 2 (Meta AI, 2025) separates learning dynamics from learning to act. Stage 1 pretrain on ~1M hours of internet video using masked latent prediction — no labels, no actions, no decoder. Stage 2 fine-tune on ~62 hours of action-labeled robot data to enable physical planning.',
+    insight: 'Key insight: the JEPA objective (predict in representation space, not pixel space) is why this works. A pixel-prediction objective wastes capacity on irrelevant texture and colour. Predicting latent representations forces the model to understand what matters: motion, object permanence, causation.',
+  },
+];
+---
+
+<section id="architectures" class="section arch-section">
+  <div class="container">
+    <div class="arch-section__header reveal">
+      <SectionLabel text="Under the Hood" />
+      <h2>How They're Built</h2>
+      <p class="arch-section__intro">
+        Three architectures, one shared principle: predict in latent space, not pixel space.
+        Each one represents a different design choice on the interaction–observation spectrum.
+      </p>
+    </div>
+
+    <!-- Tab bar -->
+    <div class="arch-section__tabs reveal" role="tablist" aria-label="Architecture selector">
+      {tabs.map((tab, i) => (
+        <button
+          class:list={['arch-tab', { 'arch-tab--active': i === 0 }]}
+          role="tab"
+          id={`tab-${tab.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-controls={`panel-${tab.id}`}
+        >
+          {tab.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- Panels -->
+    {tabs.map((tab, i) => (
+      <div
+        class="arch-panel reveal"
+        role="tabpanel"
+        id={`panel-${tab.id}`}
+        aria-labelledby={`tab-${tab.id}`}
+        hidden={i !== 0 ? true : undefined}
+      >
+        <p class="arch-panel__desc">{tab.desc}</p>
+
+        <div class="arch-panel__diagram">
+          {tab.id === 'dreamer' && <DreamerArchDiagram />}
+          {tab.id === 'muzero'  && <MuZeroArchDiagram />}
+          {tab.id === 'vjepa'   && <VJEPAArchDiagram />}
+        </div>
+
+        <div class="arch-panel__insight">
+          <div class="arch-panel__insight-inner">
+            <span class="arch-panel__insight-marker">↳</span>
+            <p>{tab.insight}</p>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .arch-section {
+    background-color: var(--bg);
+  }
+
+  .arch-section__header {
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+  }
+
+  .arch-section__intro {
+    color: var(--text-secondary);
+    max-width: 560px;
+  }
+
+  /* Tab bar */
+  .arch-section__tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: var(--space-lg);
+    overflow-x: auto;
+  }
+
+  .arch-tab {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    padding: 0.75rem var(--space-md);
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color var(--ease), border-color var(--ease);
+    margin-bottom: -1px;
+    flex-shrink: 0;
+  }
+
+  .arch-tab:hover {
+    color: var(--text-secondary);
+  }
+
+  .arch-tab--active,
+  .arch-tab[aria-selected="true"] {
+    color: var(--text-primary);
+    border-bottom-color: var(--accent);
+  }
+
+  /* Panels */
+  .arch-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .arch-panel__desc {
+    color: var(--text-secondary);
+    max-width: 720px;
+    line-height: 1.75;
+  }
+
+  .arch-panel__diagram {
+    background: var(--bg-warm);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: var(--space-md);
+    overflow-x: auto;
+  }
+
+  .arch-panel__insight {
+    max-width: 720px;
+  }
+
+  .arch-panel__insight-inner {
+    display: flex;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border-left: 2px solid var(--accent);
+    background: var(--accent-light);
+    border-radius: 0 2px 2px 0;
+  }
+
+  .arch-panel__insight-marker {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .arch-panel__insight-inner p {
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    line-height: 1.7;
+  }
+</style>
+
+<script>
+  function initTabs() {
+    const tabs = document.querySelectorAll('[role="tab"]');
+    const panels = document.querySelectorAll('[role="tabpanel"]');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('arch-tab--active');
+        });
+        panels.forEach((p) => {
+          (p as HTMLElement).hidden = true;
+        });
+
+        tab.setAttribute('aria-selected', 'true');
+        tab.classList.add('arch-tab--active');
+        const panelId = tab.getAttribute('aria-controls');
+        if (panelId) {
+          const panel = document.getElementById(panelId);
+          if (panel) panel.hidden = false;
+        }
+      });
+    });
+
+    // Keyboard navigation
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('keydown', (e) => {
+        const ke = e as KeyboardEvent;
+        if (ke.key === 'ArrowRight') {
+          (tabs[(i + 1) % tabs.length] as HTMLElement).click();
+          (tabs[(i + 1) % tabs.length] as HTMLElement).focus();
+        }
+        if (ke.key === 'ArrowLeft') {
+          (tabs[(i - 1 + tabs.length) % tabs.length] as HTMLElement).click();
+          (tabs[(i - 1 + tabs.length) % tabs.length] as HTMLElement).focus();
+        }
+      });
+    });
+  }
+
+  initTabs();
+  document.addEventListener('astro:after-swap', initTabs);
+</script>

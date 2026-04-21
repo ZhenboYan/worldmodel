@@ -1,0 +1,282 @@
+---
+---
+
+<div class="vj" aria-label="V-JEPA 2 architecture diagram">
+  <!-- Stage 1 -->
+  <div class="vj__stage">
+    <div class="vj__stage-header">
+      <span class="vj__stage-tag">Stage 1</span>
+      <span class="vj__stage-desc">Pretraining — ~1M hours of video, no actions, no rewards</span>
+    </div>
+
+    <div class="vj__pipeline">
+      <div class="vj__patches" aria-label="Video patches, some masked">
+        <div class="vj__patch-grid">
+          {Array.from({ length: 16 }).map((_, i) => (
+            <div class:list={['vj__patch', { 'vj__patch--masked': [2, 5, 7, 9, 11, 14].includes(i) }]}></div>
+          ))}
+        </div>
+        <span class="vj__label">Video patches</span>
+      </div>
+
+      <div class="vj__connector">
+        <div class="vj__line"><div class="vj__arrow"></div></div>
+      </div>
+
+      <div class="vj__box vj__box--encoder">
+        <span class="vj__label">ViT Encoder</span>
+        <span class="vj__sub">frozen after pretraining</span>
+      </div>
+
+      <div class="vj__connector">
+        <div class="vj__line"><div class="vj__arrow"></div></div>
+      </div>
+
+      <div class="vj__box vj__box--latent">
+        <span class="vj__label">Latent z(t)</span>
+      </div>
+
+      <div class="vj__connector">
+        <div class="vj__line"><div class="vj__arrow"></div></div>
+      </div>
+
+      <div class="vj__box vj__box--predictor">
+        <span class="vj__label">Predictor</span>
+      </div>
+
+      <div class="vj__connector">
+        <div class="vj__line"><div class="vj__arrow"></div></div>
+      </div>
+
+      <div class="vj__box vj__box--latent vj__box--dashed">
+        <span class="vj__label">Predicted ẑ(t+1)</span>
+      </div>
+
+      <div class="vj__loss-col">
+        <div class="vj__line-v"></div>
+        <div class="vj__loss-box">
+          <span class="vj__label vj__label--accent">L2 loss — no decoder!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="vj__stage-divider" />
+
+  <!-- Stage 2 -->
+  <div class="vj__stage">
+    <div class="vj__stage-header">
+      <span class="vj__stage-tag">Stage 2</span>
+      <span class="vj__stage-desc">Fine-tuning — ~62 hours of action-labeled robot data</span>
+    </div>
+
+    <div class="vj__pipeline">
+      <div class="vj__box vj__box--input">
+        <span class="vj__label">Frozen ViT Encoder</span>
+      </div>
+      <div class="vj__connector">
+        <div class="vj__line"><div class="vj__arrow"></div></div>
+      </div>
+      <div class="vj__box vj__box--latent">
+        <span class="vj__label">Latent z(t)</span>
+      </div>
+      <div class="vj__connector">
+        <div class="vj__fn-label">+ action <em>a</em></div>
+        <div class="vj__line"><div class="vj__arrow"></div></div>
+      </div>
+      <div class="vj__box vj__box--encoder">
+        <span class="vj__label">Policy Head</span>
+        <span class="vj__sub">action conditioning</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .vj {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    overflow-x: auto;
+    padding: var(--space-md) 0;
+  }
+
+  .vj__stage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .vj__stage-header {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-sm);
+  }
+
+  .vj__stage-tag {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    padding: 0.15rem 0.4rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .vj__stage-desc {
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+    font-style: italic;
+    font-family: var(--font-display);
+  }
+
+  .vj__pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: nowrap;
+  }
+
+  .vj__patches {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .vj__patch-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    border: 1px solid var(--diagram-border);
+    border-radius: 2px;
+    padding: 3px;
+    background: var(--diagram-bg);
+  }
+
+  .vj__patch {
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 1px;
+    background: var(--stone);
+    opacity: 0.3;
+  }
+
+  .vj__patch--masked {
+    background: var(--espresso);
+    opacity: 0.7;
+  }
+
+  .vj__box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--diagram-border);
+    border-radius: 2px;
+    background: var(--diagram-bg);
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .vj__box--input { background: var(--bg-warm); }
+  .vj__box--encoder { background: var(--bg-warm); }
+  .vj__box--latent { background: var(--accent-light); border-color: var(--accent); }
+  .vj__box--predictor { background: var(--diagram-bg); }
+  .vj__box--dashed { border-style: dashed; }
+
+  .vj__label {
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .vj__box--latent .vj__label { color: var(--accent-hover); }
+  .vj__label--accent { color: var(--accent) !important; }
+
+  .vj__sub {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-style: italic;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+  }
+
+  .vj__connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    flex-shrink: 0;
+  }
+
+  .vj__fn-label {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-style: italic;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .vj__line {
+    display: flex;
+    align-items: center;
+    width: 2rem;
+  }
+
+  .vj__line::before {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 100%;
+    background: var(--stone);
+  }
+
+  .vj__arrow {
+    width: 0;
+    height: 0;
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    border-left: 5px solid var(--stone);
+    flex-shrink: 0;
+  }
+
+  .vj__loss-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    flex-shrink: 0;
+  }
+
+  .vj__line-v {
+    width: 1px;
+    height: 1.5rem;
+    background: var(--accent);
+  }
+
+  .vj__loss-box {
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    background: var(--accent-light);
+    white-space: nowrap;
+  }
+
+  .vj__stage-divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin-block: var(--space-xs);
+  }
+</style>

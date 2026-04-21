@@ -1,0 +1,25 @@
+---
+interface Props {
+  text: string;
+  light?: boolean;
+}
+const { text, light = false } = Astro.props;
+---
+
+<span class:list={['section-label', { 'section-label--light': light }]}>{text}</span>
+
+<style>
+  .section-label {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    display: block;
+  }
+  .section-label--light {
+    color: var(--accent);
+  }
+</style>

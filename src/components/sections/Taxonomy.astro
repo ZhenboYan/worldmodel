@@ -1,0 +1,295 @@
+---
+import SectionLabel from '../common/SectionLabel.astro';
+
+const rows = [
+  {
+    id: 'model-free',
+    approach: 'Model-free RL',
+    rules: 'None',
+    planning: 'No — pure reflex',
+    examples: ['OpenAI Five', 'AlphaStar', 'DQN', 'PPO'],
+    detail: 'The agent learns a direct mapping from state to action through massive trial and error. No internal model is built. It cannot imagine consequences — it just acts based on patterns learned from reward signals. Extremely data-hungry. Works well in simulated environments with fast reset cycles, poorly in the real world.',
+  },
+  {
+    id: 'given-model',
+    approach: 'Given-model planning',
+    rules: 'Provided externally',
+    planning: 'Yes — uses real rules',
+    examples: ['AlphaGo', 'AlphaZero', 'MPC', 'Classical chess engines'],
+    detail: 'The transition function is known and given to the system — the rules of Go, chess, or a physics simulator. The agent plans by running real rollouts through the actual rule set. No world model needs to be learned. AlphaGo\'s value and policy networks guide the MCTS search, but the game rules themselves are the transition function.',
+  },
+  {
+    id: 'model-based',
+    approach: 'Model-based RL',
+    rules: 'Learned from interaction',
+    planning: 'Yes — uses learned model',
+    examples: ['MuZero', 'DreamerV3', 'PlaNet', 'RSSM-based agents'],
+    detail: 'The agent interacts with an environment, observes outcomes, and learns the rules. MuZero learned the rules of Go, Chess, and Atari without being told them. DreamerV3 generalises across any environment with fixed hyperparameters. Plans in latent space — not pixels — for efficiency. Requires an environment the agent can interact with.',
+  },
+  {
+    id: 'self-supervised',
+    approach: 'Self-supervised world models',
+    rules: 'Learned from observation',
+    planning: 'Yes — eventually, with fine-tuning',
+    examples: ['V-JEPA 2', 'Genie', 'GAIA-1', 'Generative video models'],
+    detail: 'No agent, no reward, no interaction required for pretraining. The model watches video and learns the dynamics of the world passively — like a baby observing before it can reach. LeCun\'s JEPA principle: predict abstract latent representations, not raw pixels. A small amount of action-conditioned fine-tuning unlocks planning. This is the frontier LeCun is betting on.',
+  },
+];
+---
+
+<section id="taxonomy" class="section tax">
+  <div class="container">
+    <div class="tax__header reveal">
+      <SectionLabel text="The Landscape" />
+      <h2>Four Ways to Know a World</h2>
+      <p class="tax__intro">
+        Not all systems that interact with an environment are world models. The
+        distinguishing questions: does it build an internal model of rules?
+        And if so, how did it learn those rules?
+      </p>
+    </div>
+
+    <div class="tax__table reveal" role="list" aria-label="Taxonomy of world model approaches">
+      <div class="tax__table-header" aria-hidden="true">
+        <span>Approach</span>
+        <span>Rules</span>
+        <span>Planning</span>
+        <span>Examples</span>
+        <span></span>
+      </div>
+
+      {rows.map((row) => (
+        <div class="tax__row" role="listitem" data-id={row.id}>
+          <div class="tax__row-main">
+            <div class="tax__cell tax__cell--approach">
+              <strong>{row.approach}</strong>
+            </div>
+            <div class="tax__cell">
+              <span class="tax__mobile-label">Rules</span>
+              {row.rules}
+            </div>
+            <div class="tax__cell">
+              <span class="tax__mobile-label">Planning</span>
+              {row.planning}
+            </div>
+            <div class="tax__cell tax__cell--examples">
+              <span class="tax__mobile-label">Examples</span>
+              <div class="tax__tags">
+                {row.examples.map(ex => <span class="tax__tag">{ex}</span>)}
+              </div>
+            </div>
+            <button class="tax__toggle" aria-expanded="false" aria-label={`Expand ${row.approach}`}>
+              <span class="tax__toggle-icon">+</span>
+            </button>
+          </div>
+          <div class="tax__detail" hidden>
+            <p>{row.detail}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .tax {
+    background-color: var(--bg);
+  }
+
+  .tax__header {
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+  }
+
+  .tax__intro {
+    color: var(--text-secondary);
+    max-width: 560px;
+  }
+
+  .tax__table {
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .tax__table-header {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.5fr 2fr 2rem;
+    gap: var(--space-md);
+    padding: 0.75rem var(--space-md);
+    background: var(--bg-warm);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .tax__row {
+    border-bottom: 1px solid var(--rule);
+    transition: border-color var(--ease);
+  }
+
+  .tax__row:last-child {
+    border-bottom: none;
+  }
+
+  .tax__row--active {
+    border-left: 2px solid var(--accent);
+  }
+
+  .tax__row-main {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1.5fr 2fr 2rem;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    align-items: center;
+    cursor: pointer;
+    transition: background-color var(--ease);
+  }
+
+  .tax__row-main:hover {
+    background: var(--bg-warm);
+  }
+
+  .tax__cell {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .tax__cell--approach strong {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--heading);
+  }
+
+  .tax__cell--examples {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .tax__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .tax__tag {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    background: var(--diagram-bg);
+    border: 1px solid var(--diagram-border);
+    border-radius: 2px;
+    padding: 0.15rem 0.45rem;
+    white-space: nowrap;
+  }
+
+  .tax__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--text-tertiary);
+    transition: color var(--ease), transform 0.3s var(--ease-out);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+
+  .tax__toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .tax__toggle[aria-expanded="true"] {
+    color: var(--accent);
+    transform: rotate(45deg);
+  }
+
+  .tax__toggle-icon {
+    font-size: 1rem;
+    line-height: 1;
+    font-family: var(--font-body);
+  }
+
+  .tax__detail {
+    padding: var(--space-md) var(--space-md) var(--space-md) calc(var(--space-md) + 2px);
+    border-top: 1px solid var(--rule);
+    background: var(--accent-light);
+  }
+
+  .tax__detail p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 680px;
+  }
+
+  .tax__mobile-label {
+    display: none;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    font-family: var(--font-body);
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+  }
+
+  @media (max-width: 767px) {
+    .tax__table-header { display: none; }
+
+    .tax__row-main {
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto auto auto;
+      gap: var(--space-xs) var(--space-sm);
+    }
+
+    .tax__cell--approach { grid-column: 1; grid-row: 1; }
+    .tax__cell:nth-child(2) { grid-column: 1; grid-row: 2; }
+    .tax__cell:nth-child(3) { grid-column: 1; grid-row: 3; }
+    .tax__cell--examples { grid-column: 1; grid-row: 4; }
+    .tax__toggle { grid-column: 2; grid-row: 1; align-self: start; }
+
+    .tax__mobile-label { display: block; }
+  }
+</style>
+
+<script>
+  function initTaxonomy() {
+    const rows = document.querySelectorAll('.tax__row');
+
+    rows.forEach((row) => {
+      const toggle = row.querySelector('.tax__toggle') as HTMLButtonElement;
+      const detail = row.querySelector('.tax__detail') as HTMLElement;
+
+      if (!toggle || !detail) return;
+
+      toggle.addEventListener('click', () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+
+        if (isOpen) {
+          toggle.setAttribute('aria-expanded', 'false');
+          detail.hidden = true;
+          row.classList.remove('tax__row--active');
+        } else {
+          toggle.setAttribute('aria-expanded', 'true');
+          detail.hidden = false;
+          row.classList.add('tax__row--active');
+        }
+      });
+    });
+  }
+
+  initTaxonomy();
+  document.addEventListener('astro:after-swap', initTaxonomy);
+</script>

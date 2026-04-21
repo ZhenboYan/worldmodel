@@ -1,0 +1,240 @@
+---
+import SectionLabel from '../common/SectionLabel.astro';
+
+const bets = [
+  {
+    num: '01',
+    title: 'The Simulation Camp',
+    who: 'NVIDIA Isaac Sim, synthetic data pipelines',
+    summary: 'Interaction doesn\'t scale in the real world — but it scales just fine in simulation. Render billions of scenarios in physics-accurate virtual environments, close the sim-to-real gap, and deploy.',
+    limitation: 'Simulation is brittle. Physics engines miss the long tail of real-world chaos — unexpected textures, deformable materials, dust, vibration, sensor noise. Sim-to-real transfer remains a hard open problem, especially for manipulation.',
+  },
+  {
+    num: '02',
+    title: 'The Scale-Generative Camp',
+    who: 'Sora-like video generation models, some DeepMind research',
+    summary: 'Pixel prediction at scale implicitly learns world dynamics. Scale generative video models far enough and world model capability emerges for free — the model "understands" physics because it was forced to synthesise it.',
+    limitation: 'Pixel prediction wastes enormous capacity on irrelevant detail — texture, lighting, grain. The resulting representations aren\'t the right substrate for planning. LeCun: you need to predict abstract states, not raw observations.',
+  },
+  {
+    num: '03',
+    title: 'The Robot Fleet Camp',
+    who: 'Tesla Optimus, Figure, Physical Intelligence (π)',
+    summary: 'Deploy enough robots in the real world. Each robot is a data collection machine. The data problem solves itself through sheer scale of physical interaction — diverse, real, embodied experience.',
+    limitation: 'The economics are brutal. Even with large fleets, robot interaction data is orders of magnitude slower and more expensive than internet video. Getting to 10¹⁵ bytes of robot experience is likely not feasible within any practical timeline.',
+  },
+  {
+    num: '04',
+    title: "LeCun's JEPA Bet",
+    who: 'Meta AI, V-JEPA 2, JEPA research programme',
+    summary: 'Learn dynamics passively from internet video at scale. Predict abstract latent representations, not pixels. Then fine-tune with a small amount of action data. This is the only approach that can match the data scale of biological development.',
+    limitation: 'Video captures vision — not proprioception, touch, or force. The multimodal gap between passive observation and full embodied experience remains unsolved. It\'s also unclear whether fine-tuning assumptions generalise across all physical tasks.',
+  },
+];
+---
+
+<section id="bets" class="section bets-section">
+  <div class="container">
+    <div class="bets-section__header reveal">
+      <SectionLabel text="The Field" />
+      <h2>Competing Approaches to Physical AI</h2>
+      <p class="bets-section__intro">
+        The data problem — how do you get enough real-world experience to build
+        general physical intelligence — is the central unsolved question.
+        Four camps have made their bets. Each is running in parallel.
+      </p>
+    </div>
+
+    <div class="bets-grid reveal reveal-group">
+      {bets.map((bet) => (
+        <div class="bet-card">
+          <div class="bet-card__header">
+            <span class="bet-card__num">{bet.num}</span>
+            <h3 class="bet-card__title">{bet.title}</h3>
+            <p class="bet-card__who">{bet.who}</p>
+          </div>
+          <p class="bet-card__summary">{bet.summary}</p>
+          <button class="bet-card__toggle" aria-expanded="false">
+            <span class="bet-card__toggle-text">See limitation</span>
+            <span class="bet-card__toggle-icon" aria-hidden="true">›</span>
+          </button>
+          <div class="bet-card__limitation" hidden>
+            <hr class="bet-card__sep" />
+            <div class="bet-card__limitation-label">Limitation</div>
+            <p class="bet-card__limitation-text">{bet.limitation}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .bets-section {
+    background-color: var(--bg-warm);
+  }
+
+  .bets-section__header {
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+  }
+
+  .bets-section__intro {
+    color: var(--text-secondary);
+    max-width: 560px;
+  }
+
+  .bets-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+
+  .bet-card {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    transition: border-color var(--ease);
+    cursor: pointer;
+  }
+
+  .bet-card:hover {
+    border-color: var(--accent);
+  }
+
+  .bet-card__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .bet-card__num {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--text-tertiary);
+  }
+
+  .bet-card__title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--heading);
+    line-height: 1.2;
+  }
+
+  .bet-card__who {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    font-style: italic;
+    font-family: var(--font-display);
+  }
+
+  .bet-card__summary {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .bet-card__toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    align-self: flex-start;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    transition: background-color var(--ease), color var(--ease);
+  }
+
+  .bet-card__toggle:hover {
+    background-color: var(--accent);
+    color: var(--bg);
+  }
+
+  .bet-card__toggle-icon {
+    font-size: 0.9rem;
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .bet-card__toggle[aria-expanded="true"] .bet-card__toggle-icon {
+    transform: rotate(90deg);
+  }
+
+  .bet-card__toggle[aria-expanded="true"] .bet-card__toggle-text {
+    /* intentionally unchanged; semantic enough */
+  }
+
+  .bet-card__limitation {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .bet-card__sep {
+    border: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .bet-card__limitation-label {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .bet-card__limitation-text {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 767px) {
+    .bets-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  function initBets() {
+    const cards = document.querySelectorAll('.bet-card');
+
+    cards.forEach((card) => {
+      const toggle = card.querySelector('.bet-card__toggle') as HTMLButtonElement;
+      const limitation = card.querySelector('.bet-card__limitation') as HTMLElement;
+
+      if (!toggle || !limitation) return;
+
+      const handleToggle = () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+        limitation.hidden = isOpen;
+      };
+
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleToggle();
+      });
+    });
+  }
+
+  initBets();
+  document.addEventListener('astro:after-swap', initBets);
+</script>

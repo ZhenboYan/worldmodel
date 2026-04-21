@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import WhatIsWorldModel from '../components/sections/WhatIsWorldModel.astro';
+import Taxonomy from '../components/sections/Taxonomy.astro';
+import TwoParadigms from '../components/sections/TwoParadigms.astro';
+import ArchitectureDive from '../components/sections/ArchitectureDive.astro';
+import FourBets from '../components/sections/FourBets.astro';
+import LecunThesis from '../components/sections/LecunThesis.astro';
+---
+
+<BaseLayout
+  title="World Models — Teaching Machines to Imagine"
+  description="An interactive explainer on AI world models: from model-free RL to V-JEPA 2, covering architectures, training paradigms, and LeCun's JEPA thesis."
+>
+  <Hero />
+  <WhatIsWorldModel />
+  <Taxonomy />
+  <TwoParadigms />
+  <ArchitectureDive />
+  <FourBets />
+  <LecunThesis />
+</BaseLayout>
